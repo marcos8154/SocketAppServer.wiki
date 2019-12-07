@@ -77,3 +77,11 @@ public InterceptorHandleResult(bool cancelActionInvoke, bool responseSuccess, st
 * **responseSuccess**: Determines whether the client response will be a success or an error.
 * **message**: Reply a custom message in the reply body.
 * **data**: Custom data in request response
+
+## Enabling the interceptor on the server
+
+Having implemented your trap rules, simply register your trap class on the server as follows:
+
+```C#
+server.RegisterInterceptor(new MySimpleInterceptor());
+```
