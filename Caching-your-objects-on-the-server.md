@@ -64,7 +64,7 @@ See how our complete Action looks after Cache implementation:
         }
 ```
 
-## See how our complete Action looks after Cache implementation
+## Parameters for adding data to cache
 
 In addition to the ways of use shown above, there are some interesting parameters to be informed when adding data to Cache:
 
