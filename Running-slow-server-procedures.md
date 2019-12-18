@@ -166,3 +166,43 @@ This information can be persisted when the **OnPreExecute()**, **OnPostExecute()
 
 The sky is the limit.
 Have a good time!
+
+## Bonus: passing more than one parameter to AsyncTask
+
+As we have seen, the AsyncTask class is typed, and one of the types is TParam, which defines the parameter object that will be transferred to DoInBackground.
+
+The problem is that on several occasions we need to pass not only one, but a series or set of several parameters.
+We can create a DTO class in our project to do this. But AsyncTask already has its own way of handling it.
+
+### The TaskParams Class
+Modify the definition of your Task in the type where TParam is entered. Set as TaskParams
+
+To retrieve parameter values, use the "Get" methods of the TaskParams class, as shown below:
+```C#
+public class PurchaseProcessTask : AsyncTask<TaskParams, string, string>
+{
+    public override string DoInBackGround(TaskParams param)
+    {
+        decimal price = param.GetDecimal("price");
+        bool isActive = param.GetBool("isActive");
+        string anyOtherParam = param.GetString("other");
+        PurchaseOrder order = (PurchaseOrder)param.GetValue("purchaseObj");
+
+
+        UpdateProgress("Progress of my Thread!");
+        return "return of task";
+    }
+.....
+```
+
+To transfer the parameters to AsyncTask, do as the example below in call
+
+```C#
+PurchaseProcessTask task = new PurchaseProcessTask();
+task.Execute(TaskParams.Create()
+    .Set("price", 14.50m)
+    .Set("isActive", true)
+    .Set("other", "Any other param string")
+    .Set("order", order));
+```
+
