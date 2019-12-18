@@ -146,6 +146,7 @@ public ActionResult ProcessOrder(PurchaseOrder order)
 ```
 After that, return a response to the client saying only that you received the request. Nothing more, nothing less.
 
+Also provide an Action so that clients can check the progress of the operation:
 ```C#
 public ActionResult GetOrderStatus(Guid orderId)
 {
