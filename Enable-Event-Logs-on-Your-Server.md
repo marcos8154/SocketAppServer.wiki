@@ -44,3 +44,11 @@ As you have noted, it is necessary to pass WriteLog an instance of ServerLog, wh
 ```
 
 Just choose which builder best suits the scenario and pass the required parameters
+
+## Enabling your server logging class
+
+As de prache, we must register our log class in the server instance, see below:
+
+```C#
+server.SetDefaultLoggerWrapper(new MyLoggerWrapper());
+```
