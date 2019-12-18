@@ -127,7 +127,7 @@ The other methods are designed to stay out of the thread, are invoked by the Asy
 These calls are synchronized automatically by AsynTask.
 When you invoke such methods from within DoInBackground, you are nothing but executing the methods INSIDE the Thread, which is wrong, as they are meant to communicate with the outside world.
 
-![](https://github.com/marcos8154/SocketAppServer/blob/master/AsyncTask_works.png?raw=true)
+![](https://github.com/marcos8154/SocketAppServer/blob/master/AsyncTask_works_explain.png?raw=true)
 
 ## How to perform our Task
 
