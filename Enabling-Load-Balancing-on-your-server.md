@@ -12,7 +12,7 @@ Create a project for the front-server and in the Main() method add the following
     server.ServerEncoding = Encoding.UTF8;
 
     server.EnableLoadBalanceServer(2)
-        .EnableSubServerAutoRequirement(new SubServerArmer(), 1)
+        .EnableDynamicInstanceAllocationManagement(new SubServerArmer(), 1)
         .AddSubServer("localhost", 4040, Encoding.UTF8, 4096, 3, 2);
 
     server.Start();
