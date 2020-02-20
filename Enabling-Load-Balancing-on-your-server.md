@@ -28,14 +28,14 @@ public LoadBalanceConfigurator EnableLoadBalanceServer(int maxAttemptsToGetAvail
 * **maxAttemptsToGetAvailableSubServer**: Determines the number of attempts to recover an available server in the pool
 * **cacheResultsForUnreachableServers**: Enables the request result cache for the Action x Controller x Parameters set if none of the servers are available
 
-## The EnableSubServerAutoRequirement() method (optional)
+## The EnableDynamicInstanceAllocationManagement() method (optional)
 This method enables a mechanism that will notify you when it is necessary to start more instances of sub-servers, and also when to stop them (when they are no longer needed)
 
 The method requests an instance of the implementation of "INotifiableSubServerRequirement", along with a parameter to determine the lifetime of each dynamically allocated sub-server
 
 See your signature below:
 ```C#
-public LoadBalanceConfigurator EnableSubServerAutoRequirement(INotifiableSubServerRequirement notifiable,
+public LoadBalanceConfigurator EnableDynamicInstanceAllocationManagement(INotifiableSubServerRequirement notifiable,
             int serversLifetimeInMinutes = 10)
 ```
 
