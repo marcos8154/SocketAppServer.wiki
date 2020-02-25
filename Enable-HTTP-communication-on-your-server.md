@@ -41,7 +41,7 @@ This class will be responsible for raising the http server and making POST and G
 
 Below is an example using Postman of what a POST HTTP request should look like for your server:
 
-## HTTP-POS Requests
+## HTTP-POST Requests
 
 ![](https://github.com/marcos8154/SocketAppServer/blob/master/httppost.png?raw=true)
 
